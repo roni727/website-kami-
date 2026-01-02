@@ -1,0 +1,769 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+/* ================= BODY & BACKGROUND ================= */
+body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at top left,#fffffd 0%,transparent 40%),
+      radial-gradient(circle at top right,#f1f1f1 0%,transparent 40%),
+      linear-gradient(to bottom right,#e8f5c8,#f1f1ee,#f1f1ee);
+    color:#2f3e37;
+    overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1.2rem 8%;
+
+    background:rgba(255,255,255,0.55);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+
+    border-bottom:1px solid rgba(255,255,255,0.4);
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+    border-radius:0 0 20px 20px;
+}
+
+/* ================= HEADER LEFT ================= */
+.header-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+/* ================= HEADER IMAGE (RESPONSIVE + TIMBUL) ================= */
+.header-img{
+    width:42px;
+    height:42px;
+    min-width:42px;
+    object-fit:cover;
+    border-radius:12px;
+    background:#ffffff;
+
+    box-shadow:
+        6px 6px 14px rgba(0,0,0,0.25),
+        inset -3px -3px 6px rgba(255,255,255,0.9),
+        inset 3px 3px 6px rgba(0,0,0,0.12);
+
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover timbul */
+.header-img:hover{
+    transform:translateY(-3px) scale(1.05);
+    box-shadow:
+        10px 10px 22px rgba(0,0,0,0.3),
+        inset -3px -3px 6px rgba(255,255,255,1),
+        inset 3px 3px 6px rgba(0,0,0,0.15);
+}
+
+/* Tap di HP */
+.header-img:active{
+    transform:scale(0.95);
+    box-shadow:
+        inset 4px 4px 8px rgba(0,0,0,0.2),
+        inset -4px -4px 8px rgba(255,255,255,0.9);
+}
+
+/* RESPONSIVE IMAGE */
+@media(max-width:768px){
+    .header-img{
+        width:36px;
+        height:36px;
+    }
+}
+@media(max-width:480px){
+    .header-img{
+        width:32px;
+        height:32px;
+    }
+}
+
+/* ================= LOGO ================= */
+.logo{
+    font-size:1.9rem;
+    font-weight:600;
+    color:#2f6f55;
+    text-decoration:none;
+}
+
+/* ================= NAV ================= */
+nav{
+    display:flex;
+    gap:1rem;
+}
+
+nav a{
+    padding:.55rem 1.4rem;
+    border-radius:12px;
+    font-size:.85rem;
+    font-weight:500;
+    color:#2f6f55;
+    text-decoration:none;
+
+    background:rgba(255,255,255,0.45);
+    backdrop-filter:blur(6px);
+    transition:.3s ease;
+}
+
+nav a:hover,
+nav a.active{
+    background:#2f6f55;
+    color:#fff;
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+/* ================= HOME ================= */
+.home{
+    margin:3rem 8%;
+    padding:4rem;
+    min-height:calc(100vh - 100px);
+
+    display:grid;
+    grid-template-columns:auto 1fr;
+    grid-template-areas:
+        "img content"
+        "img icons";
+    gap:2rem 5rem;
+    align-items:center;
+
+    background:rgba(255,255,255,0.65);
+    backdrop-filter:blur(14px);
+    border-radius:26px;
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+}
+
+.home img{
+    grid-area:img;
+    width:420px;
+    height:280px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+
+/* ================= CONTENT ================= */
+.home-content{
+    grid-area:content;
+}
+
+.home-content h3{
+    font-size:2.3rem;
+    margin-bottom:1rem;
+    color:#064224;
+}
+
+.home-content span{
+    color:#2bb036;
+}
+
+.home-content p{
+    max-width:520px;
+    line-height:1.7;
+    color:#333;
+}
+
+/* ================= SOCIAL ================= */
+.social-icons{
+    grid-area:icons;
+}
+
+.social-icons a{
+    width:46px;
+    height:46px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin-right:.7rem;
+
+    border-radius:12px;
+    color:#2f6f55;
+    background:rgba(255,255,255,0.5);
+    backdrop-filter:blur(6px);
+    transition:.3s ease;
+}
+
+.social-icons a:hover{
+    background:#2f6f55;
+    color:#fff;
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+    header{
+        flex-direction:column;
+        gap:1rem;
+    }
+
+    .home{
+        grid-template-columns:1fr;
+        grid-template-areas:
+            "img"
+            "content"
+            "icons";
+        text-align:center;
+    }
+
+    .home img{
+        margin:auto;
+        width:100%;
+        max-width:420px;
+    }
+}
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: black;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.navbar ul li a.active {
+    background: #044b33;
+    color: white;
+}
+
+/* HERO */
+.hero {
+    height: 70vh;
+    background-color: #b2dfdb; /* WARNA SEMENTARA */
+    background-image: url("irvan.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-text h2 {
+    border: 3px solid white;
+    padding: 20px 40px;
+    color: white;
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+/* About */
+section {
+    padding: 60px 0;
+}
+
+section h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #05310b;
+}
+.about p {
+    color: #083b0e;
+    line-height: 28px;
+    text-align: center;
+}
+/* ================= FOOTER ================= */
+.footer{
+    background: linear-gradient(to right, #c6db0a, #2fa44f);
+    color: #ffffff;
+    width: 100%;
+}
+
+/* GRID – PAKSA SEMUA DARI ATAS */
+.footer-container{
+    width: 100%;
+    padding: 40px 5vw;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+
+    align-items: start;   /* 🔥 INI KUNCINYA */
+}
+
+/* SETIAP KOLOM */
+.footer-box{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* BRAND */
+.footer-brand-img{
+    width: 72px;
+    height: 72px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    object-fit: cover;
+}
+
+/* JUDUL SEJAJAR */
+.footer-box h4{
+    margin: 0 0 10px 0;  /* SAMA SEMUA */
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* ISI TEKS */
+.footer-box p{
+    margin: 3px 0;     /* RAPAT & RAPI */
+    font-size: 13px;
+    line-height: 20px;
+    opacity: 0.95;
+}
+
+/* FOOTER BAWAH */
+.footer-bottom{
+    width: 100%;
+    text-align: center;
+    padding: 14px 10px;
+    font-size: 13px;
+    background: rgba(0,0,0,0.25);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .footer-co ntainer{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:500px){
+    .footer-container{
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-box{
+        align-items: center;
+    }
+}
+
+/* ================= HALAMAN PROFIL KELAS ================= */
+.profil-kelas{
+    padding: 80px 8%;
+}
+
+.profil-wrapper{
+    max-width: 900px;
+    margin: auto;
+    padding: 40px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(14px);
+    border-radius: 26px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.25);
+}
+
+.profil-wrapper img{
+    width: 100%;
+    max-width: 520px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.35);
+}
+
+.profil-text{
+    text-align: center;
+}
+
+.profil-text h3{
+    font-size: 1.8rem;
+    color: #064224;
+    margin-bottom: 15px;
+}
+
+.profil-text p{
+    max-width: 650px;
+    line-height: 1.8;
+    color: #333;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    .profil-wrapper{
+        padding: 25px;
+    }
+
+    .profil-wrapper img{
+        height: 220px;
+    }
+}
+/* ================= STRUKTUR KELAS ================= */
+.struktur-kelas{
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.struktur-kelas h3{
+    font-size: 1.9rem;
+    color: #064224;
+    margin-bottom: 50px;
+}
+
+/* KETUA TENGAH */
+.struktur-center{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.struktur-card{
+    padding: 18px;
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.25);
+    transition: .3s ease;
+}
+
+.struktur-card:hover{
+    transform: translateY(-8px);
+}
+
+/* KARTU KETUA (LEBIH BESAR) */
+.struktur-card.utama{
+    max-width: 260px;
+    border: 2px solid #2bb036;
+}
+
+.struktur-card img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 12px;
+}
+
+.struktur-card.utama img{
+    height: 230px;
+}
+
+.struktur-card h4{
+    font-size: 1rem;
+    color: #064224;
+    margin-bottom: 4px;
+}
+
+.struktur-card p{
+    font-size: .85rem;
+    color: #333;
+}
+
+/* GRID ANGGOTA */
+.struktur-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+}
+
+/* RESPONSIVE */
+@media(max-width:500px){
+    .struktur-card img{
+        height: 170px;
+    }
+
+    .struktur-card.utama img{
+        height: 200px;
+    }
+}
+/* KHUSUS FOTO HERA FRANSISKA (KEPALA PRODI) */
+.struktur-card:not(.struktur-grid .struktur-card) img{
+    width: 8cm;
+    height: 7cm;
+    object-fit: cover;
+    border-radius: 0;        /* persegi */
+    display: block;
+    margin: 0 auto;          /* gambar ke tengah */
+}
+
+/* TULISAN TETAP DI TENGAH (TANPA UBAH TEKS) */
+.struktur-card:not(.struktur-grid .struktur-card){
+    text-align: center;
+}
+/* KHUSUS KARTU HERA FRANSISKA (DI LUAR GRID) */
+.struktur-card:not(.struktur-grid .struktur-card){
+    max-width: fit-content;
+    margin: 0 auto 60px auto; /* POSISI KE TENGAH */
+    text-align: center;
+}
+
+/* FOTO HERA FRANSISKA – SAMA SEPERTI STRUKTUR KELAS */
+.struktur-card:not(.struktur-grid .struktur-card) img{
+    width: 8cm;
+    height: 7cm;
+    object-fit: cover;
+    border-radius: 16px;     /* SAMA DENGAN STRUKTUR KELAS */
+    margin-bottom: 12px;
+}
+.judul-dua-bahasa{
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.judul-dua-bahasa h3{
+    margin-bottom: 4px;   /* NEMPEL */
+    font-size: 1.9rem;
+    color: #064224;
+}
+
+.judul-dua-bahasa h4{
+    margin-top: 0;        /* NEMPEL */
+    font-size: 1rem;
+    font-weight: 400;
+    color: #2f6f55;
+    letter-spacing: 1px;
+}
+/* Footer */
+footer {
+    padding: 30px 0;
+    background-color: #0d502b;
+    color: white;
+    text-align: center;
+    font-size: 14px;
+}
+/* ================= GALERI KELAS ================= */
+
+  
+.galeri-kelas{
+    padding: 100px 8%; /* Padding lebih besar */
+    text-align: center;
+}
+
+.galeri-kelas h3{
+    font-size: 2rem;
+    color: #064224;
+    margin-bottom: 60px;
+}
+
+.galeri-grid{
+    display: grid !important; /* Paksa override */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px 25px !important; /* Jarak lega */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.struktur-card.galeri-card { /* Target spesifik */
+    padding: 25px !important;
+    margin: 0 !important;
+    background: rgba(255,255,255,0.85) !important;
+    backdrop-filter: blur(15px);
+    border-radius: 25px !important;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.2) !important;
+    transition: all 0.4s ease;
+    height: 100%; /* Card sama tinggi */
+    display: flex;
+    flex-direction: column;
+}
+
+.struktur-card.galeri-card:hover {
+    transform: translateY(-12px) !important;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35) !important;
+}
+
+.galeri-card img{
+    width: 100%;
+    height: 240px; /* Lebih tinggi */
+    object-fit: cover;
+    border-radius: 20px;
+    flex-grow: 1;
+    margin-bottom: 10px;
+}
+
+@media(max-width:768px){
+    .galeri-grid{
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .galeri-card img{
+        height: 200px;
+    }
+}
+/* ================= PRODI SISTEM INFORMASI ================= */
+.prodi-si{
+    padding: 80px 8%;
+}
+
+.prodi-wrapper{
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px;
+
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(14px);
+    border-radius: 26px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.25);
+
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* FOTO BESAR */
+.prodi-img-besar{
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.35);
+}
+
+/* TEKS + FOTO SEDANG */
+.prodi-content{
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.prodi-text h3{
+    font-size: 1.9rem;
+    color: #064224;
+    margin-bottom: 15px;
+}
+
+.prodi-text p{
+    line-height: 1.8;
+    color: #333;
+}
+
+/* FOTO SEDANG */
+.prodi-img-sedang{
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 16px 35px rgba(0,0,0,.3);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .prodi-content{
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .prodi-img-besar{
+        height: 280px;
+    }
+
+    .prodi-img-sedang{
+        height: 220px;
+    }
+}
+/* ================= HUBUNGI KAMI ================= */
+.hubungi-kami{
+    padding: 80px 8%;
+}
+
+.hubungi-wrapper{
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px;
+
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(14px);
+    border-radius: 26px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.25);
+}
+
+.hubungi-wrapper h3{
+    text-align: center;
+    font-size: 1.9rem;
+    color: #064224;
+    margin-bottom: 40px;
+}
+
+/* GRID KONTAK */
+.kontak-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.kontak-card{
+    padding: 30px 20px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.2);
+    transition: .3s ease;
+}
+
+.kontak-card:hover{
+    transform: translateY(-8px);
+}
+
+.kontak-card i{
+    font-size: 2.2rem;
+    color: #2bb036;
+    margin-bottom: 15px;
+}
+
+.kontak-card h4{
+    font-size: 1rem;
+    color: #064224;
+    margin-bottom: 6px;
+}
+
+.kontak-card p{
+    font-size: .9rem;
+    color: #333;
+}
+
+/* MAPS */
+.maps-wrapper{
+    margin-top: 30px;
+    text-align: center;
+}
+
+.maps-wrapper h4{
+    margin-bottom: 15px;
+    color: #064224;
+}
+
+.maps-wrapper iframe{
+    width: 100%;
+    height: 320px;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.3);
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    .maps-wrapper iframe{
+        height: 240px;
+    }
+}
+
